@@ -1,0 +1,35 @@
+{
+  "name": "shivalik-jewellers",
+  "version": "1.0.0",
+  "description": "Shivalik Jewellers invoice generator for Cloudflare Workers and D1",
+  "scripts": {
+    "test": "node --import tsx --test --test-isolation=none tests/*.test.ts",
+    "build": "tsc --noEmit && tsc -p worker --noEmit && vite build",
+    "dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev --local",
+    "deploy": "npm run build && wrangler deploy",
+    "integration": "node tests/integration.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "lucide-react": "^1.93.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.174.0"
+  },
+  "private": true
+}
