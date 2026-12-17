@@ -1,16 +1,22 @@
+
 name = "shivalik-jewellers"
 main = "worker/index.ts"
 compatibility_date = "2026-04-01"
+workers_dev = true
 preview_urls = false
+
 [assets]
 directory = "./dist"
 run_worker_first = true
 binding = "ASSETS"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "shivalik-jewellers"
-# database_id goes here for remote use
+database_id = "7bdaeba0-ce36-431a-b697-3235bb68c068"
+
 [[ratelimits]]
 name = "LIMIT"
 namespace_id = "1001"
 simple = { limit = 120, period = 60 }
+
